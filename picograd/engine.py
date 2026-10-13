@@ -63,9 +63,7 @@ class Value:
         out._backward = _backward
         return out
 
-    #activation functions
-
-    def relu(self):
+    def relu(self): #activation functions
         out = Value(0 if self.data<0 else self.data, (self, ), 'relu')
 
         def _backward():
@@ -75,7 +73,6 @@ class Value:
 
     def sigmoid(self):
         out = Value(1/(1 + math.exp(-self.data)), (self,), "sigmoid")
-
         def _backward():
             self.grad+= (1 + math.exp(-self.data))**-2 * math.exp(-self.data)  * out.grad
         out._backward = _backward
@@ -83,14 +80,12 @@ class Value:
 
     def log(self):
         out = Value(math.log(self.data), (self,), "log")
-
         def _backward():
             self.grad += 1/self.data * out.grad
         out._backward = _backward
         return out
-
+    
     #building out the graph and implementing the backward pass
-
     def backward(self):
         topo = []
         visited = set()
