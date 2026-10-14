@@ -4,7 +4,7 @@
 ![image](https://github.com/RaghavapriyanSaravanapriyan/picograd/blob/main/graph.svg)
 
 
-picograd is a tiny scalar based autograd engine written in pure Python (~110 lines) heavily inspired from Andrej Karpathy's beautiful micrograd implementation. The engine calculates the gradients of each scalar by backpropagation which is implemented from the ground up. The engine makes a Directed Acyclic Graph [DAG] while using a topological sort algorithm to traverse all the nodes and calculate gradients for each Value object by using the simple principles of differential calculus. 
+picograd is a tiny scalar based autograd engine written in pure Python (~91 lines) heavily inspired from Andrej Karpathy's beautiful micrograd implementation. The engine calculates the gradients of each scalar by backpropagation which is implemented from the ground up. The engine makes a Directed Acyclic Graph [DAG] while using a topological sort algorithm to traverse all the nodes and calculate gradients for each Value object by using the simple principles of differential calculus. 
 
 Picograd also includes a neural-network library implemented by stacking Value objects into neurons, neurons into layers, then layers into a full blown MLP. The MLP was then trained on make_circles dataset limited to about 100 training examples to test out the implementation. 
 

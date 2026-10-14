@@ -26,7 +26,6 @@ class Neuron(Module):
         return f"{'ReLU ' if self.linearity else 'Linear'}Neuron({len(self.w)})"
 
 class Layer(Module):
-
     def __init__(self, nin, nout, **kwargs):
         self.neurons = [Neuron(nin, **kwargs) for _ in range(nout)]
     
@@ -42,7 +41,7 @@ class Layer(Module):
     
 class MLP(Module):
 
-    def __init__(self, nin, nout):
+    def __init__(self, nin, nout): # model init like model = MLP(2, [5, 5, 1])
         sz = [nin] + nout
         self.layers = [Layer(sz[i], sz[i+1], linearity=(i!=len(nout)-1)) for i in range(len(nout))]
     
