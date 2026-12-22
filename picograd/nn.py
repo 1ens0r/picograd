@@ -4,26 +4,27 @@ from picograd.engine import Value
 class Module:
     def zero_grad(self):
         for p in self.parameters():
-            p.grad = 0
+            p.grad = 0.0
 
     def parameters(self):
         return []
     
 class Neuron(Module):
-    def __init__(self, nin, linearity = True): #nin is number of inputs to that neuron
+    def __init__(self, nin, nonlin=True): #nin is number of inputs to that neuron
         self.w = [Value(random.uniform(-1,1), label = f"w{_}") for _ in range(nin)]
-        self.b = Value(0)
-        self.linearity = linearity
+        self.b = Value(0, label="b")
+        self.nonlin = nonlin
 
     def __call__(self, x): #dunder method for f(x)
+        x = [x] if isinstance(x, (Value, int, float)) else x
         out = sum((wi*xi for wi,xi in zip(self.w, x)), self.b)
-        return out.relu() if self.linearity else out
+        return out.relu() if self.nonlin else out
     
     def parameters(self):
         return self.w + [self.b]
     
     def __repr__(self):
-        return f"{'ReLU ' if self.linearity else 'Linear'}Neuron({len(self.w)})"
+        return f"{'ReLU' if self.nonlin else 'Linear'} Neuron({len(self.w)})"
 
 class Layer(Module):
     def __init__(self, nin, nout, **kwargs):
@@ -43,7 +44,7 @@ class MLP(Module):
 
     def __init__(self, nin, nout): # model init like model = MLP(2, [5, 5, 1])
         sz = [nin] + nout
-        self.layers = [Layer(sz[i], sz[i+1], linearity=(i!=len(nout)-1)) for i in range(len(nout))]
+        self.layers = [Layer(sz[i], sz[i+1], nonlin=(i!=len(nout)-1)) for i in range(len(nout))]
     
     def __call__(self, x):
         for layer in self.layers:
